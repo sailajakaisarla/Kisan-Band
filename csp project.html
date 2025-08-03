@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Mitra - Empowering Farmers with Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Basic Reset & Global Styles */
+        * {
+            box-sizing: border-box; /* Ensures consistent box model */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #28a745; /* Agricultural Green */
+            color: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffc107; /* Amber highlight */
+        }
+
+        .auth-buttons button {
+            background-color: white;
+            color: #28a745;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 10px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .auth-buttons button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .auth-buttons button:focus-visible {
+            outline: 2px solid #ffc107;
+            outline-offset: 2px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1549646487-b677054a32c5?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-section p {
+            font-size: 1.3em;
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            background-color: #ffc107; /* Amber for call to action */
+            color: #333;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+        }
+
+        .cta-button:focus-visible {
+            outline: 2px solid #007bff; /* Focus outline */
+            outline-offset: 2px;
+        }
+
+        /* General Section Styles */
+        section {
+            padding: 80px 20px;
+            max-width: 1300px;
+            margin: 30px auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        section h2 {
+            text-align: center;
+            color: #28a745;
+            margin-bottom: 50px;
+            font-size: 2.8em;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #ffc107;
+            border-radius: 2px;
+        }
+
+        .section-hidden {
+            display: none; /* Used by JS to show/hide sections */
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .card h3 {
+            color: #007bff; /* Blue for highlights */
+            margin-top: 0;
+            font-size: 1.7em;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 1.05em;
+            color: #555;
+        }
+
+        /* Grid Layouts */
+        .dashboard-grid, .tool-grid, .marketplace-grid, .articles-grid, .forum-topics {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .dashboard-grid .card, .iot-data-card, .yield-predict-card {
+            text-align: left;
+        }
+
+        .dashboard-grid li {
+            margin-bottom: 8px;
+            font-size: 1.05em;
+            color: #444;
+        }
+
+        /* Forms and Inputs */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="file"],
+        textarea {
+            width: calc(100% - 22px);
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1.05em;
+            box-sizing: border-box; /* Include padding in width */
+        }
+
+        input[type="file"] {
+            padding: 5px; /* Adjust padding for file input */
+        }
+
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .search-bar input {
+            width: 60%;
+            margin-right: 15px;
+        }
+
+        .search-bar button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            background-color: #0056b3;
+        }
+
+        .search-bar button:focus-visible {
+            outline: 2px solid #ffc107;
+            outline-offset: 2px;
+        }
+
+        .article-card a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .article-card a:hover {
+            color: #0056b3;
+        }
+        .article-card a:focus-visible {
+            outline: 2px solid #28a745;
+            outline-offset: 2px;
+        }
+
+        /* Modals */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px); /* Frosted glass effect */
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 550px;
+            position: relative;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-content h2 {
+            color: #28a745;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #333;
+            text-decoration: none;
+        }
+        .close-button:focus-visible {
+            outline: 2px solid #ffc107;
+            outline-offset: 2px;
+        }
+
+        .modal-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+
+        .modal-footer a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .modal-footer a:hover {
+            text-decoration: underline;
+        }
+        .modal-footer a:focus-visible {
+            outline: 2px solid #28a745;
+            outline-offset: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.8em;
+            margin: 0 12px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #28a745;
+        }
+        .social-links a:focus-visible {
+            outline: 2px solid #ffc107;
+            outline-offset: 2px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-section h1 {
+                font-size: 2.8em;
+            }
+            .hero-section p {
+                font-size: 1.1em;
+            }
+            section h2 {
+                font-size: 2.2em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+            .nav-links li {
+                margin: 10px 0;
+                text-align: center;
+                width: 100%;
+            }
+            .auth-buttons {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                margin-top: 15px;
+            }
+            .hero-section {
+                padding: 80px 15px;
+                min-height: 400px;
+            }
+            .hero-section h1 {
+                font-size: 2.2em;
+            }
+            .hero-section p {
+                font-size: 0.95em;
+            }
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1.1em;
+            }
+            section {
+                padding: 50px 15px;
+                margin-top: 25px;
+            }
+            section h2 {
+                font-size: 2em;
+                margin-bottom: 35px;
+            }
+            .dashboard-grid, .tool-grid, .marketplace-grid, .articles-grid, .forum-topics {
+                grid-template-columns: 1fr; /* Single column on small screens */
+            }
+            .search-bar input {
+                width: 75%;
+            }
+            .modal-content {
+                padding: 25px;
+            }
+            .modal-content h2 {
+                font-size: 1.8em;
+            }
+            .close-button {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Kisan Mitra</div>
+            <ul class="nav-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#crop-management">Crop Management</a></li>
+                <li><a href="#marketplace">Marketplace</a></li>
+                <li><a href="#knowledge-hub">Knowledge Hub</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#profile">My Profile</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button id="loginBtn">Login</button>
+                <button id="signupBtn">Sign Up</button>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1>Farming Smarter, Growing Stronger</h1>
+                <p>Access real-time weather, market prices, expert advice, and a supportive community to boost your farm's productivity and profitability.</p>
+                <img src="C:\Users\WINDOWS\Desktop\farmer.jpg">
+                <button class="cta-button">Explore Features</button>
+            </div>
+        </section>
+
+        <section id="dashboard" class="dashboard-section section-hidden">
+            <h2>Your Personalized Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="card weather-card">
+                    <h3>Local Weather Forecast</h3>
+                    <p id="weather-info">Loading weather for Vijayawada...</p>
+                    <small>Updated: <span id="weather-last-updated">--</span></small>
+                </div>
+                <div class="card market-card">
+                    <h3>Market Price Updates</h3>
+                    <ul id="market-prices-list">
+                        <li>Tomato: ₹28/kg (Local Mandi)</li>
+                        <li>Rice (Sonamasuri): ₹48/kg (Vijayawada)</li>
+                        <li>Cotton: ₹7500/quintal (National)</li>
+                    </ul>
+                </div>
+                <div class="card advisory-card">
+                    <h3>Crop-Specific Advisories</h3>
+                    <p id="advisory-info">No new advisories for your registered crops (Paddy, Chili).</p>
+                </div>
+                <div class="card schemes-card">
+                    <h3>Government Schemes & Grants</h3>
+                    <ul id="schemes-list">
+                        <li>PM-Kisan Samman Nidhi: Next installment due July 2025.</li>
+                        <li>Fasal Bima Yojana: Application deadline extended to July 30, 2025.</li>
+                    </ul>
+                </div>
+                <div class="card iot-data-card">
+                    <h3>Soil Moisture (IoT)</h3>
+                    <p id="soil-moisture-info">35% (Dry). Recommendation: Immediate irrigation needed for Paddy field 1.</p>
+                </div>
+                <div class="card yield-predict-card">
+                    <h3>Estimated Yield</h3>
+                    <p id="yield-prediction-info">Paddy (Field 2): ~65 quintals/acre.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="crop-management" class="section-hidden">
+            <h2>Advanced Crop Management Tools</h2>
+            <div class="tool-grid">
+                <div class="card tool-card">
+                    <h3>Soil Health Analysis (AI)</h3>
+                    <p>Upload soil test reports for AI-driven nutrient recommendations.</p>
+                    <input type="file" id="soilTestUpload" accept=".pdf,.doc,.docx,.txt,.jpg,.png">
+                    <button id="analyzeSoilBtn">Analyze Soil</button>
+                    <p id="soil-analysis-result"></p>
+                </div>
+                <div class="card tool-card">
+                    <h3>Pest & Disease Identifier (AI)</h3>
+                    <p>Upload plant images for instant diagnosis and treatment plans.</p>
+                    <input type="file" id="plantImageUpload" accept="image/*" capture="camera">
+                    <button id="identifyProblemBtn">Identify Problem</button>
+                    <p id="ai-diagnosis-result"></p>
+                </div>
+                <div class="card tool-card">
+                    <h3>Irrigation Scheduler (Smart)</h3>
+                    <p>Automated irrigation plans based on weather and soil data.</p>
+                    <button>View/Adjust Schedule</button>
+                </div>
+                <div class="card tool-card">
+                    <h3>Crop Calendar & Reminders</h3>
+                    <p>Plan and track all farming activities, get timely alerts.</p>
+                    <button>Manage Calendar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="marketplace" class="section-hidden">
+            <h2>Farmer's Digital Marketplace</h2>
+            <div class="marketplace-grid">
+                <div class="card">
+                    <h3>Sell Your Produce (D2C)</h3>
+                    <p>Connect directly with buyers, manage orders and logistics.</p>
+                    <button>List New Produce</button>
+                </div>
+                <div class="card">
+                    <h3>Buy Quality Inputs</h3>
+                    <p>Seeds, fertilizers, pesticides, and equipment from verified suppliers.</p>
+                    <button>Browse Inputs</button>
+                </div>
+                <div class="card">
+                    <h3>Farm Equipment Rentals</h3>
+                    <p>Rent or lease out tractors, tillers, harvesters, etc.</p>
+                    <button>Find Equipment</button>
+                </div>
+                <div class="card">
+                    <h3>Logistics & Transportation</h3>
+                    <p>Find reliable transport partners for your produce.</p>
+                    <button>Book Transport</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="knowledge-hub" class="section-hidden">
+            <h2>Knowledge Hub & Learning Center</h2>
+            <div class="search-bar">
+                <input type="text" placeholder="Search articles, videos, research..." id="knowledgeSearch">
+                <button aria-label="Search"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="articles-grid">
+                <div class="card article-card">
+                    <h3>Sustainable Farming Practices</h3>
+                    <p>Guides on organic farming, soil health, and water conservation.</p>
+                    <a href="#">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card article-card">
+                    <h3>Advanced Drip Irrigation Techniques</h3>
+                    <p>Video tutorials and expert tips for efficient water use.</p>
+                    <a href="#">Watch Video <i class="fas fa-play-circle"></i></a>
+                </div>
+                <div class="card article-card">
+                    <h3>Market Trends for Major Crops</h3>
+                    <p>Understand demand-supply dynamics for better planning.</p>
+                    <a href="#">View Report <i class="fas fa-chart-line"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="community" class="section-hidden">
+            <h2>Farmer Community & Expert Q&A</h2>
+            <div class="forum-topics">
+                <div class="card topic-card">
+                    <h3>Discussion: Managing Paddy Blast Disease</h3>
+                    <p>Share experiences, get solutions. (25 replies)</p>
+                </div>
+                <div class="card topic-card">
+                    <h3>Q&A with Agronomist Dr. Sharma</h3>
+                    <p>Ask your crop-related questions directly. (Live: 10:00 AM - 12:00 PM IST)</p>
+                </div>
+                <div class="card topic-card">
+                    <h3>Success Stories: Increased Yields with Smart Farming</h3>
+                    <p>Learn from fellow farmers' achievements.</p>
+                </div>
+            </div>
+            <button class="cta-button">Join the Discussion</button>
+        </section>
+
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close-button" role="button" aria-label="Close Login Modal">&times;</span>
+                <h2>Login to Kisan Mitra</h2>
+                <form>
+                    <label for="login-email">Email/Phone:</label>
+                    <input type="text" id="login-email" name="email" placeholder="Enter your email or phone number" required>
+                    <label for="login-password">Password:</label>
+                    <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+                    <button type="submit" class="cta-button">Login</button>
+                    <p class="modal-footer">Don't have an account? <a href="#" id="switchToSignup">Sign Up</a></p>
+                </form>
+            </div>
+        </div>
+
+        <div id="signupModal" class="modal">
+            <div class="modal-content">
+                <span class="close-button" role="button" aria-label="Close Sign Up Modal">&times;</span>
+                <h2>Register for Kisan Mitra</h2>
+                <form>
+                    <label for="signup-name">Full Name:</label>
+                    <input type="text" id="signup-name" name="name" placeholder="Your Name" required>
+                    <label for="signup-email">Email:</label>
+                    <input type="email" id="signup-email" name="email" placeholder="Your Email Address" required>
+                    <label for="signup-phone">Phone Number:</label>
+                    <input type="tel" id="signup-phone" name="phone" placeholder="e.g., +919876543210" required>
+                    <label for="signup-password">Password:</label>
+                    <input type="password" id="signup-password" name="password" placeholder="Create a password" required>
+                    <label for="signup-district">District:</label>
+                    <input type="text" id="signup-district" name="district" placeholder="Your District (e.g., Krishna)" required>
+                    <label for="signup-crops">Primary Crops:</label>
+                    <input type="text" id="signup-crops" name="crops" placeholder="e.g., Paddy, Sugarcane, Vegetables" required>
+                    <button type="submit" class="cta-button">Register</button>
+                    <p class="modal-footer">Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; 2025 Team Swatanra. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Basic Navigation Highlighting & Section Toggling
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const sections = document.querySelectorAll('main section');
+            const heroSection = document.getElementById('hero');
+
+            // Function to hide all sections and show the active one
+            function showSection(id) {
+                sections.forEach(section => {
+                    section.classList.add('section-hidden');
+                });
+                document.getElementById(id).classList.remove('section-hidden');
+
+                // Update active nav link
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+
+            // Initialize with hero section shown and active nav link set (if applicable)
+            showSection('hero');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1); // Get section ID
+                    showSection(targetId);
+                });
+            });
+
+            // "Explore Features" button on Hero section
+            const exploreBtn = document.querySelector('.hero-section .cta-button');
+            exploreBtn.addEventListener('click', () => {
+                showSection('dashboard');
+                // Also update the dashboard nav link to be active
+                document.querySelector('.nav-links a[href="#dashboard"]').classList.add('active');
+                document.querySelector('.nav-links a[href="#hero"]').classList.remove('active');
+            });
+
+
+            // --- Login/Signup Modal Logic ---
+            const loginBtn = document.getElementById('loginBtn');
+            const signupBtn = document.getElementById('signupBtn');
+            const loginModal = document.getElementById('loginModal');
+            const signupModal = document.getElementById('signupModal');
+            const closeButtons = document.querySelectorAll('.modal .close-button');
+            const switchToSignupLink = document.getElementById('switchToSignup');
+            const switchToLoginLink = document.getElementById('switchToLogin');
+
+            function openModal(modal) {
+                modal.style.display = 'flex'; // Use flex to center
+                modal.setAttribute('aria-modal', 'true');
+                modal.setAttribute('role', 'dialog');
+                modal.focus(); // Focus the modal for accessibility
+            }
+
+            function closeModal(modal) {
+                modal.style.display = 'none';
+                modal.removeAttribute('aria-modal');
+                modal.removeAttribute('role');
+            }
+
+            loginBtn.addEventListener('click', () => openModal(loginModal));
+            signupBtn.addEventListener('click', () => openModal(signupModal));
+
+            closeButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    closeModal(e.target.closest('.modal'));
+                });
+            });
+
+            // Close modal when clicking outside the content
+            window.addEventListener('click', (event) => {
+                if (event.target === loginModal) {
+                    closeModal(loginModal);
+                }
+                if (event.target === signupModal) {
+                    closeModal(signupModal);
+                }
+            });
+
+            // Handle switching between login and signup forms
+            switchToSignupLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(loginModal);
+                openModal(signupModal);
+            });
+
+            switchToLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(signupModal);
+                openModal(loginModal);
+            });
+
+
+            // --- Dynamic Content & API Integrations (Illustrative/Simulated) ---
+
+            // 1. Fetch Local Weather (Simulated for Vijayawada, Andhra Pradesh)
+            const weatherInfoElement = document.getElementById('weather-info');
+            const weatherLastUpdatedElement = document.getElementById('weather-last-updated');
+
+            async function fetchWeather() {
+                // In a real app, replace with a call to your backend API, which fetches from a weather service.
+                // Example with OpenWeatherMap (requires an API key and backend proxy for security)
+                // const apiKey = 'YOUR_OPENWEATHERMAP_API_KEY';
+                // const city = 'Vijayawada';
+                // const country = 'IN';
+                // const url = `https://api.openweathermap.org/data/2.5/weather?q=${city},${country}&appid=${apiKey}&units=metric`;
+
+                try {
+                    // Simulate API call delay
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+
+                    const simulatedWeatherData = {
+                        temp: 32, // Degrees Celsius
+                        description: "Partly Cloudy",
+                        humidity: 70, // Percentage
+                        windSpeed: 8 // m/s
+                    };
+
+                    const { temp, description, humidity, windSpeed } = simulatedWeatherData;
+                    weatherInfoElement.innerHTML = `
+                        Temperature: <strong style="color: #d9534f;">${temp}°C</strong><br>
+                        Conditions: ${description}<br>
+                        Humidity: ${humidity}%<br>
+                        Wind: ${windSpeed} m/s
+                    `;
+                    weatherLastUpdatedElement.textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+
+                } catch (error) {
+                    console.error("Error fetching weather data:", error);
+                    weatherInfoElement.textContent = "Failed to load weather data.";
+                }
+            }
+            fetchWeather(); // Call on page load for dashboard
+
+            // 2. Simulate AI Pest/Disease Identification
+            const plantImageUpload = document.getElementById('plantImageUpload');
+            const identifyProblemBtn = document.getElementById('identifyProblemBtn');
+            const aiDiagnosisResult = document.getElementById('ai-diagnosis-result');
+
+            identifyProblemBtn.addEventListener('click', async () => {
+                const file = plantImageUpload.files[0];
+                if (file) {
+                    aiDiagnosisResult.innerHTML = "Analyzing image... <span style='font-style: italic; color: #888;'>This typically involves sending it to an AI model on the backend.</span>";
+                    
+                    // Simulate AI processing delay and a random result
+                    await new Promise(resolve => setTimeout(resolve, 3000));
+                    const diagnosis = Math.random() > 0.5 ? "Likely: **Leaf Rust** (early stage). Recommended: Apply fungicide containing Propiconazole. Isolate affected plants." : "Likely: **Nitrogen Deficiency**. Recommendation: Apply urea or compost. Check soil pH.";
+                    aiDiagnosisResult.innerHTML = `<strong>Diagnosis:</strong> ${diagnosis}`;
+                } else {
+                    aiDiagnosisResult.textContent = "Please select an image to identify the problem.";
+                }
+            });
+
+            // 3. Soil Test Upload (Simulated)
+            const soilTestUpload = document.getElementById('soilTestUpload');
+            const analyzeSoilBtn = document.getElementById('analyzeSoilBtn');
+            const soilAnalysisResult = document.getElementById('soil-analysis-result');
+
+            analyzeSoilBtn.addEventListener('click', async () => {
+                const file = soilTestUpload.files[0];
+                if (file) {
+                    soilAnalysisResult.innerHTML = `Processing "${file.name}" for soil analysis... <span style='font-style: italic; color: #888;'>This involves parsing the report on the backend.</span>`;
+                    
+                    await new Promise(resolve => setTimeout(resolve, 2500));
+                    const analysis = Math.random() > 0.5 ?
+                        "<strong>Soil Analysis Result:</strong><br>- pH: 6.8 (Optimal)<br>- Nitrogen: Low. Recommendation: Add 50kg/acre of Urea.<br>- Phosphorus: Medium.<br>- Potassium: High." :
+                        "<strong>Soil Analysis Result:</strong><br>- pH: 5.5 (Acidic). Recommendation: Apply lime.<br>- Nitrogen: Medium.<br>- Phosphorus: Low. Recommendation: Use DAP fertilizer.<br>- Potassium: Low.";
+                    soilAnalysisResult.innerHTML = analysis; // Use innerHTML to render strong tags and breaks
+                } else {
+                    soilAnalysisResult.textContent = "Please upload a soil test report to analyze.";
+                }
+            });
+
+            // You would integrate more real API calls for:
+            // - Actual Market Prices (likely from a custom backend scraping/partnering with mandis)
+            // - IoT Sensor Data (via an IoT platform and your backend)
+            // - User Profile Management
+            // - Forum Posts and Expert Q&A
+        });
+    </script>
+</body>
+</html>
